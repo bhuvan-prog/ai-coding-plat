@@ -1,0 +1,56 @@
+alembic==1.18.4
+apispec==6.10.0
+bcrypt==5.0.0
+blinker==1.9.0
+certifi==2026.6.17
+charset-normalizer==3.4.7
+click==8.4.1
+colorama==0.4.6
+Deprecated==1.3.1
+Flask==3.1.3
+Flask-Bcrypt==1.0.1
+Flask-JWT-Extended==4.7.4
+Flask-Limiter==4.1.1
+Flask-Migrate==4.1.0
+flask-smorest==0.47.0
+Flask-SQLAlchemy==3.1.1
+greenlet==3.5.2
+gunicorn==26.0.0
+idna==3.18
+itsdangerous==2.2.0
+Jinja2==3.1.6
+joblib @ file:///C:/Users/task_176786740206630/croot/joblib_1767868144069/work
+limits==5.8.0
+lxml==6.1.1
+Mako==1.3.12
+MarkupSafe==3.0.3
+marshmallow==4.3.0
+mkl-service==2.5.2
+mkl_fft @ file:///C:/Users/task_177730051549119/croot/mkl_fft_1777300588604/work
+mkl_random @ file:///C:/miniconda3/conda-bld/mkl_random_1761593166070/work
+narwhals @ file:///C:/miniconda3/conda-bld/narwhals_1760003513175/work
+numpy @ file:///C:/Users/task_178034591024428/croot/numpy_and_numpy_base_1780346079387/work/dist/numpy-2.4.6-cp312-cp312-win_amd64.whl#sha256=375794057405f6bbb3d0389d81b28b1318d6fd2e56f5c8da536fe9071b458af0
+ordered-set==4.1.0
+packaging==26.0
+pandas @ file:///C:/Users/task_178007177038114/croot/pandas_1780071914394/work
+PyJWT==2.13.0
+PyMySQL==1.2.0
+PyPDF2==3.0.1
+python-dateutil @ file:///C:/b/abs_3au_koqnbs/croot/python-dateutil_1716495777160/work
+python-docx==1.2.0
+python-dotenv==1.2.2
+redis==8.0.0
+requests==2.34.2
+scikit-learn @ file:///C:/Users/task_178153015921701/croot/scikit-learn_1781530284599/work
+scipy @ file:///C:/Users/task_177627766931161/croot/scipy_1776277767415/work/dist/scipy-1.17.1-cp312-cp312-win_amd64.whl#sha256=58ea7ef6ff08537289fffe0a15e40f3d7a42d15b715cf9c9310cc18d53a00d6b
+setuptools==82.0.1
+six @ file:///C:/b/abs_149wuyuo1o/croot/six_1744271521515/work
+SQLAlchemy==2.0.51
+threadpoolctl @ file:///C:/miniconda3/conda-bld/threadpoolctl_1764361791480/work
+typing_extensions==4.15.0
+tzdata @ file:///home/task_177806041933677/croot/python-tzdata_1778060738968/work
+urllib3==2.7.0
+webargs==8.7.1
+Werkzeug==3.1.8
+wheel==0.47.0
+wrapt==2.2.1

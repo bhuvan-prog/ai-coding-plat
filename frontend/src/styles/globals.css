@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg:        #07070a;
+  --surface:   #0f0f14;
+  --surface-2: #16161d;
+  --surface-3: #1d1d26;
+  --border:    #222230;
+  --border-2:  #2e2e40;
+  --accent:    #6366f1;
+  --accent-2:  #818cf8;
+  --violet:    #8b5cf6;
+  --emerald:   #10b981;
+  --amber:     #f59e0b;
+  --red:       #ef4444;
+  --text:      #f1f1f5;
+  --text-2:    #a1a1b5;
+  --text-3:    #62627a;
+  --glow:      rgba(99,102,241,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+::selection { background: rgba(99,102,241,0.25); color: #fff; }

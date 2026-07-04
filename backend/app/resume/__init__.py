@@ -1,0 +1,1 @@
+from app.models.resume_analysis import ResumeAnalysis
