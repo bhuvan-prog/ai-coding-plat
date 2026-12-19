@@ -12,7 +12,8 @@ export default function Resume() {
   const [dragging, setDragging] = useState(false);
 
   async function upload() {
-    if (!file) { toast.error("Choose a resume PDF first"); return; }
+    if (!file) { toast.error("Choose a PDF or DOCX first"); return; }
+    if (file.size > 4900000) { toast.error("Select a file smaller than 4.9 MB"); return; }
     const form = new FormData();
     form.append("resume", file);
     form.append("user_id", user.id);
@@ -56,7 +57,7 @@ export default function Resume() {
             </div>
             <div className="text-center">
               <p className="text-[13px] font-semibold text-white">{file ? file.name : "Drop your resume here"}</p>
-              <p className="text-[11px] text-[#90ab9c] mt-1">PDF or DOCX · Max 5MB · Or click to browse</p>
+              <p className="text-[11px] text-[#90ab9c] mt-1">PDF or DOCX · Max 4.9 MB · Or click to browse</p>
             </div>
             <input type="file" accept=".pdf,.docx" onChange={e => setFile(e.target.files[0])} className="hidden" />
           </label>
@@ -74,6 +75,7 @@ export default function Resume() {
             </div>
           )}
 
+          <p className="text-xs text-[var(--text-2)] mb-3">Analysis sends extracted text to OpenRouter and its AI provider. Your report is saved in Profile. Remove sensitive details before uploading.</p>
           <button onClick={upload} disabled={loading || !file}
             className="w-full py-3 rounded-xl text-[13px] font-bold bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
             {loading

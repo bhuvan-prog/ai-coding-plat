@@ -43,3 +43,31 @@ class PlatformTest(unittest.TestCase):
         with self.app.app_context():
             self.assertEqual(Submission.query.one().user_id, 1)
             self.assertEqual(Problem.query.count(), 3)
+
+    @patch.dict(os.environ, {"JUDGE0_URL": "https://runner.invalid"})
+    @patch("app.services.execution_service.requests.post")
+    def test_languages(self, post):
+        post.return_value.json.return_value = {"status": {"id": 3}, "stdout": "5"}
+        for language, identifier in (("python", 71), ("javascript", 63), ("java", 62), ("cpp", 54)):
+            response = self.client.post("/api/execute", headers=self.headers,
+                                        json=dict(language=language, code="example"))
+            self.assertEqual(response.json["stdout"], "5")
+            self.assertEqual(post.call_args.kwargs["json"]["language_id"], identifier)
+
+    @patch.dict(os.environ, {"OPENROUTER_API_KEY": "mock"})
+    @patch("app.ai.ai_client.client.chat.completions.create")
+    def test_coaching(self, create):
+        from unittest.mock import Mock
+        choice = Mock()
+        create.return_value.choices = [choice]
+        choice.message.content = "feedback"
+        for action, key in (("hint", "hint"), ("debug", "debug"), ("review", "review"),
+                            ("explain", "explanation"), ("complexity", "analysis"),
+                            ("optimize", "optimization")):
+            response = self.client.post("/api/ai/" + action, headers=self.headers,
+                                        json=dict(problem="Sum", code="print(1)"))
+            self.assertEqual(response.json[key], "feedback")
+        choice.message.content = '{"questions":[{"question":"What is a list?"}]}'
+        response = self.client.post("/api/interview/generate", headers=self.headers,
+                                    json=dict(company="Example", role="Engineer", level="Junior"))
+        self.assertEqual(response.json["questions"][0]["question"], "What is a list?")

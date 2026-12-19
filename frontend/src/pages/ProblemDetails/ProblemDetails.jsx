@@ -6,7 +6,7 @@ import { Play, Send, Terminal, CheckCircle2, XCircle, ChevronLeft, Clock, Tag } 
 import { getProblem } from "../../services/problemService";
 import { executeCode } from "../../services/executionService";
 import { submitCode } from "../../services/submissionService";
-import useAuth from "../../hooks/useAuth";
+
 import Loader from "../../components/ui/Loader";
 import Badge from "../../components/ui/Badge";
 
@@ -21,7 +21,7 @@ const STARTERS = {
 
 export default function ProblemDetails() {
   const { id } = useParams();
-  const { user } = useAuth();
+
   const [problem, setProblem] = useState(null);
   const [loading, setLoading] = useState(true);
   const [language, setLanguage] = useState("python");
@@ -75,6 +75,7 @@ export default function ProblemDetails() {
     finally { setSubmitting(false); }
   }
 
+  if (!loading && !problem) return <Link to="/problems">Problem unavailable. Return to the library</Link>;
   if (loading) return <Loader text="Loading problem…" />;
 
   return (
@@ -151,7 +152,7 @@ export default function ProblemDetails() {
 
           {/* Monaco */}
           <div className="border-b border-[#16291f]">
-            <Editor height="380px" theme="vs-dark" language={language}
+            <Editor loading={<textarea aria-label="Code" className="w-full h-full p-4 bg-black font-mono" value={code} onChange={event => setCode(event.target.value)}/>} height="380px" theme="vs-dark" language={language}
               value={code} onChange={v => setCode(v || "")}
               options={{ fontSize: 13, padding: { top: 14 }, minimap: { enabled: false }, scrollBeyondLastLine: false, wordWrap: "on", tabSize: 4, fontFamily: "JetBrains Mono, Fira Code, monospace" }} />
           </div>

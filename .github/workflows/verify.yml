@@ -20,3 +20,17 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt && python -m unittest discover -s tests
         working-directory: backend
+      - name: Check desktop and mobile flows
+        env:
+          SECRET_KEY: disposable-ci-application-secret-key-123
+          JWT_SECRET_KEY: disposable-ci-authentication-secret-key-456
+          DATABASE_URL: sqlite:////tmp/codeai-ci.sqlite
+        run: |
+          pip install playwright
+          cd backend
+          flask --app run seed
+          python run.py &
+          cd ../frontend
+          npm run dev -- --host 127.0.0.1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5173/
+          python smoke.py

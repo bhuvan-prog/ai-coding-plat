@@ -58,7 +58,7 @@ export default function Login() {
             <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#819e8d]" />
             <input type={showPwd ? "text" : "password"} {...register("password", { required: "Password is required" })} placeholder="Enter your password"
               className={`${field} pr-11 ${errors.password ? "border-red-500/40 focus:border-red-500/60" : "border-[#20372c] focus:border-emerald-500/50"}`} />
-            <button type="button" onClick={() => setShowPwd(!showPwd)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#819e8d] hover:text-[#b7cdc0] transition-colors">
+            <button type="button" aria-label="Toggle password visibility" onClick={() => setShowPwd(!showPwd)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#819e8d] hover:text-[#b7cdc0] transition-colors">
               {showPwd ? <EyeOff size={15} /> : <Eye size={15} />}
             </button>
           </div>

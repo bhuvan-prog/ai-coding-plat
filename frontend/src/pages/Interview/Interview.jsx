@@ -70,7 +70,7 @@ export default function Interview() {
                                 className={`rounded-xl border p-4 cursor-pointer transition-all ${
                                     selectedQ === i
                                         ? "border-emerald-500/50 bg-emerald-500/8"
-                                        : "border-[#27272e] hover:border-[#3f3f4a] hover:bg-[#18181f]"
+                                        : "border-[#20372c] hover:border-[#3f3f4a] hover:bg-[#101e18]"
                                 }`}
                             >
                                 <div className="flex items-center gap-2 mb-1">
@@ -89,7 +89,7 @@ export default function Interview() {
 
         // Plain string fallback
         return (
-            <pre className="whitespace-pre-wrap text-sm text-[#a1a1aa] leading-relaxed font-sans">{String(questions)}</pre>
+            <pre className="whitespace-pre-wrap text-sm text-[#b7cdc0] leading-relaxed font-sans">{String(questions)}</pre>
         );
     };
 
@@ -107,11 +107,11 @@ export default function Interview() {
                         </div>
                         <div>
                             <p className="text-sm font-medium text-[#f4f4f5]">{e.communication && `Communication: ${e.communication}`}</p>
-                            <p className="text-xs text-[#71717a]">{e.confidence && `Confidence: ${e.confidence}`}</p>
+                            <p className="text-xs text-[#90ab9c]">{e.confidence && `Confidence: ${e.confidence}`}</p>
                         </div>
                     </div>
                     {e.overall_feedback && (
-                        <p className="text-sm text-[#a1a1aa] leading-relaxed">{e.overall_feedback}</p>
+                        <p className="text-sm text-[#b7cdc0] leading-relaxed">{e.overall_feedback}</p>
                     )}
                     <div className="grid md:grid-cols-2 gap-4">
                         {e.strengths?.length > 0 && (
@@ -119,7 +119,7 @@ export default function Interview() {
                                 <p className="text-xs font-semibold text-emerald-400 mb-2 uppercase tracking-wider">Strengths</p>
                                 <ul className="space-y-1">
                                     {e.strengths.map((s, i) => (
-                                        <li key={i} className="text-sm text-[#a1a1aa] flex gap-2"><span className="text-emerald-400">✓</span>{s}</li>
+                                        <li key={i} className="text-sm text-[#b7cdc0] flex gap-2"><span className="text-emerald-400">✓</span>{s}</li>
                                     ))}
                                 </ul>
                             </div>
@@ -129,23 +129,23 @@ export default function Interview() {
                                 <p className="text-xs font-semibold text-red-400 mb-2 uppercase tracking-wider">Improve</p>
                                 <ul className="space-y-1">
                                     {e.weaknesses.map((w, i) => (
-                                        <li key={i} className="text-sm text-[#a1a1aa] flex gap-2"><span className="text-red-400">✗</span>{w}</li>
+                                        <li key={i} className="text-sm text-[#b7cdc0] flex gap-2"><span className="text-red-400">✗</span>{w}</li>
                                     ))}
                                 </ul>
                             </div>
                         )}
                     </div>
                     {e.ideal_answer && (
-                        <div className="bg-[#18181f] rounded-xl border border-[#27272e] p-4">
+                        <div className="bg-[#101e18] rounded-xl border border-[#20372c] p-4">
                             <p className="text-xs font-semibold text-emerald-400 mb-2 uppercase tracking-wider">Ideal Answer</p>
-                            <p className="text-sm text-[#a1a1aa] leading-relaxed">{e.ideal_answer}</p>
+                            <p className="text-sm text-[#b7cdc0] leading-relaxed">{e.ideal_answer}</p>
                         </div>
                     )}
                 </div>
             );
         }
 
-        return <pre className="whitespace-pre-wrap text-sm text-[#a1a1aa] leading-relaxed font-sans">{evaluation.raw || JSON.stringify(evaluation, null, 2)}</pre>;
+        return <pre className="whitespace-pre-wrap text-sm text-[#b7cdc0] leading-relaxed font-sans">{evaluation.raw || JSON.stringify(evaluation, null, 2)}</pre>;
     };
 
     return (
@@ -154,33 +154,33 @@ export default function Interview() {
                 <h1 className="text-2xl font-bold text-[#f4f4f5] flex items-center gap-2">
                     <MessageSquare size={22} className="text-emerald-400" /> AI Interview
                 </h1>
-                <p className="text-[#71717a] mt-1 text-sm">Simulate a real interview tailored to any company and role</p>
+                <p className="text-[#90ab9c] mt-1 text-sm">Simulate a real interview tailored to any company and role</p>
             </div>
 
             {/* Config */}
-            <div className="bg-[#111116] border border-[#27272e] rounded-2xl p-6">
+            <div className="bg-[#09120e] border border-[#20372c] rounded-2xl p-6">
                 <div className="grid md:grid-cols-3 gap-4 mb-5">
                     <div>
-                        <label className="text-xs font-medium text-[#a1a1aa] block mb-1.5">Company</label>
+                        <label className="text-xs font-medium text-[#b7cdc0] block mb-1.5">Company</label>
                         <input
                             value={company} onChange={(e) => setCompany(e.target.value)}
                             placeholder="e.g. Google, Amazon"
-                            className="w-full bg-[#18181f] border border-[#27272e] rounded-xl p-3 text-sm text-[#f4f4f5] placeholder-[#52525b] outline-none focus:border-emerald-500/50 transition-all"
+                            className="w-full bg-[#101e18] border border-[#20372c] rounded-xl p-3 text-sm text-[#f4f4f5] placeholder-[#819e8d] outline-none focus:border-emerald-500/50 transition-all"
                         />
                     </div>
                     <div>
-                        <label className="text-xs font-medium text-[#a1a1aa] block mb-1.5">Role</label>
+                        <label className="text-xs font-medium text-[#b7cdc0] block mb-1.5">Role</label>
                         <input
                             value={role} onChange={(e) => setRole(e.target.value)}
                             placeholder="e.g. SDE-1, Backend Engineer"
-                            className="w-full bg-[#18181f] border border-[#27272e] rounded-xl p-3 text-sm text-[#f4f4f5] placeholder-[#52525b] outline-none focus:border-emerald-500/50 transition-all"
+                            className="w-full bg-[#101e18] border border-[#20372c] rounded-xl p-3 text-sm text-[#f4f4f5] placeholder-[#819e8d] outline-none focus:border-emerald-500/50 transition-all"
                         />
                     </div>
                     <div>
-                        <label className="text-xs font-medium text-[#a1a1aa] block mb-1.5">Difficulty</label>
+                        <label className="text-xs font-medium text-[#b7cdc0] block mb-1.5">Difficulty</label>
                         <select
                             value={level} onChange={(e) => setLevel(e.target.value)}
-                            className="w-full bg-[#18181f] border border-[#27272e] rounded-xl p-3 text-sm text-[#f4f4f5] outline-none focus:border-emerald-500/50 transition-all"
+                            className="w-full bg-[#101e18] border border-[#20372c] rounded-xl p-3 text-sm text-[#f4f4f5] outline-none focus:border-emerald-500/50 transition-all"
                         >
                             <option>Easy</option>
                             <option>Medium</option>
@@ -198,7 +198,7 @@ export default function Interview() {
 
             {/* Questions */}
             {questions && (
-                <div className="bg-[#111116] border border-[#27272e] rounded-2xl p-6">
+                <div className="bg-[#09120e] border border-[#20372c] rounded-2xl p-6">
                     <h2 className="text-base font-semibold text-[#f4f4f5] mb-4">
                         {company} · {role} Interview Questions
                     </h2>
@@ -208,14 +208,14 @@ export default function Interview() {
 
             {/* Answer + Evaluate */}
             {questions && (
-                <div className="bg-[#111116] border border-[#27272e] rounded-2xl p-6 space-y-4">
-                    <label className="text-sm font-medium text-[#a1a1aa]">
+                <div className="bg-[#09120e] border border-[#20372c] rounded-2xl p-6 space-y-4">
+                    <label className="text-sm font-medium text-[#b7cdc0]">
                         Your answer {Array.isArray(questions) ? `(Question ${selectedQ + 1})` : ""}
                     </label>
                     <textarea
                         value={answer} onChange={(e) => setAnswer(e.target.value)}
                         placeholder="Write your answer here…"
-                        className="w-full h-44 bg-[#18181f] border border-[#27272e] rounded-xl p-4 text-sm text-[#f4f4f5] placeholder-[#52525b] outline-none focus:border-emerald-500/50 transition-all resize-none"
+                        className="w-full h-44 bg-[#101e18] border border-[#20372c] rounded-xl p-4 text-sm text-[#f4f4f5] placeholder-[#819e8d] outline-none focus:border-emerald-500/50 transition-all resize-none"
                     />
                     <button
                         onClick={evaluate} disabled={evaluating}
@@ -228,7 +228,7 @@ export default function Interview() {
 
             {/* Evaluation result */}
             {evaluation && (
-                <div className="bg-[#111116] border border-[#27272e] rounded-2xl p-6">
+                <div className="bg-[#09120e] border border-[#20372c] rounded-2xl p-6">
                     <h2 className="text-base font-semibold text-[#f4f4f5] mb-5">AI Feedback</h2>
                     {renderEvaluation()}
                 </div>

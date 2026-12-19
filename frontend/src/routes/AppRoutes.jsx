@@ -48,6 +48,7 @@ export default function AppRoutes() {
                     <Route path="/contest" element={<Contest />} />
                     <Route path="/profile" element={<Profile />} />
                 </Route>
+                <Route path="*" element={<main className="p-10"><h1>Page unavailable</h1><a href="/" className="text-emerald-300">Return home</a></main>} />
             </Routes>
         </BrowserRouter>
     );

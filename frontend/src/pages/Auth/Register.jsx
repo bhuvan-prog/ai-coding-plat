@@ -60,7 +60,7 @@ export default function Register() {
           <div className="relative">
             <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#819e8d]" />
             <input type={showPwd ? "text" : "password"} {...register("password", { required: "Required", minLength: { value: 8, message: "Min 8 chars" } })} placeholder="At least 8 characters" className={`${field} pr-11 ${eb(errors.password)}`} />
-            <button type="button" onClick={() => setShowPwd(!showPwd)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#819e8d] hover:text-[#b7cdc0] transition-colors">{showPwd ? <EyeOff size={15} /> : <Eye size={15} />}</button>
+            <button type="button" aria-label="Toggle password visibility" onClick={() => setShowPwd(!showPwd)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#819e8d] hover:text-[#b7cdc0] transition-colors">{showPwd ? <EyeOff size={15} /> : <Eye size={15} />}</button>
           </div>
           {errors.password && <p className="text-red-400 text-[11px] mt-1.5">{errors.password.message}</p>}
         </div>
@@ -70,7 +70,7 @@ export default function Register() {
           <div className="relative">
             <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#819e8d]" />
             <input type={showCpwd ? "text" : "password"} {...register("confirmPassword", { required: "Required", validate: v => v === watch("password") || "Passwords don't match" })} placeholder="Re-enter password" className={`${field} pr-11 ${eb(errors.confirmPassword)}`} />
-            <button type="button" onClick={() => setShowCpwd(!showCpwd)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#819e8d] hover:text-[#b7cdc0] transition-colors">{showCpwd ? <EyeOff size={15} /> : <Eye size={15} />}</button>
+            <button type="button" aria-label="Toggle confirmation visibility" onClick={() => setShowCpwd(!showCpwd)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#819e8d] hover:text-[#b7cdc0] transition-colors">{showCpwd ? <EyeOff size={15} /> : <Eye size={15} />}</button>
           </div>
           {errors.confirmPassword && <p className="text-red-400 text-[11px] mt-1.5">{errors.confirmPassword.message}</p>}
         </div>
