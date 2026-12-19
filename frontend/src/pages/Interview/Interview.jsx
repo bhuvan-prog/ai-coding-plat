@@ -69,15 +69,15 @@ export default function Interview() {
                                 onClick={() => { setSelectedQ(i); setAnswer(""); setEvaluation(null); }}
                                 className={`rounded-xl border p-4 cursor-pointer transition-all ${
                                     selectedQ === i
-                                        ? "border-indigo-500/50 bg-indigo-500/8"
+                                        ? "border-emerald-500/50 bg-emerald-500/8"
                                         : "border-[#27272e] hover:border-[#3f3f4a] hover:bg-[#18181f]"
                                 }`}
                             >
                                 <div className="flex items-center gap-2 mb-1">
-                                    <span className="text-[10px] font-semibold uppercase tracking-widest text-indigo-400">
+                                    <span className="text-[10px] font-semibold uppercase tracking-widest text-emerald-400">
                                         Q{i + 1} · {type}
                                     </span>
-                                    {selectedQ === i && <span className="ml-auto text-indigo-400 text-xs">Selected</span>}
+                                    {selectedQ === i && <span className="ml-auto text-emerald-400 text-xs">Selected</span>}
                                 </div>
                                 <p className="text-sm text-[#f4f4f5] leading-relaxed">{text}</p>
                             </div>
@@ -137,7 +137,7 @@ export default function Interview() {
                     </div>
                     {e.ideal_answer && (
                         <div className="bg-[#18181f] rounded-xl border border-[#27272e] p-4">
-                            <p className="text-xs font-semibold text-indigo-400 mb-2 uppercase tracking-wider">Ideal Answer</p>
+                            <p className="text-xs font-semibold text-emerald-400 mb-2 uppercase tracking-wider">Ideal Answer</p>
                             <p className="text-sm text-[#a1a1aa] leading-relaxed">{e.ideal_answer}</p>
                         </div>
                     )}
@@ -152,7 +152,7 @@ export default function Interview() {
         <div className="space-y-7">
             <div>
                 <h1 className="text-2xl font-bold text-[#f4f4f5] flex items-center gap-2">
-                    <MessageSquare size={22} className="text-indigo-400" /> AI Interview
+                    <MessageSquare size={22} className="text-emerald-400" /> AI Interview
                 </h1>
                 <p className="text-[#71717a] mt-1 text-sm">Simulate a real interview tailored to any company and role</p>
             </div>
@@ -165,7 +165,7 @@ export default function Interview() {
                         <input
                             value={company} onChange={(e) => setCompany(e.target.value)}
                             placeholder="e.g. Google, Amazon"
-                            className="w-full bg-[#18181f] border border-[#27272e] rounded-xl p-3 text-sm text-[#f4f4f5] placeholder-[#52525b] outline-none focus:border-indigo-500/50 transition-all"
+                            className="w-full bg-[#18181f] border border-[#27272e] rounded-xl p-3 text-sm text-[#f4f4f5] placeholder-[#52525b] outline-none focus:border-emerald-500/50 transition-all"
                         />
                     </div>
                     <div>
@@ -173,14 +173,14 @@ export default function Interview() {
                         <input
                             value={role} onChange={(e) => setRole(e.target.value)}
                             placeholder="e.g. SDE-1, Backend Engineer"
-                            className="w-full bg-[#18181f] border border-[#27272e] rounded-xl p-3 text-sm text-[#f4f4f5] placeholder-[#52525b] outline-none focus:border-indigo-500/50 transition-all"
+                            className="w-full bg-[#18181f] border border-[#27272e] rounded-xl p-3 text-sm text-[#f4f4f5] placeholder-[#52525b] outline-none focus:border-emerald-500/50 transition-all"
                         />
                     </div>
                     <div>
                         <label className="text-xs font-medium text-[#a1a1aa] block mb-1.5">Difficulty</label>
                         <select
                             value={level} onChange={(e) => setLevel(e.target.value)}
-                            className="w-full bg-[#18181f] border border-[#27272e] rounded-xl p-3 text-sm text-[#f4f4f5] outline-none focus:border-indigo-500/50 transition-all"
+                            className="w-full bg-[#18181f] border border-[#27272e] rounded-xl p-3 text-sm text-[#f4f4f5] outline-none focus:border-emerald-500/50 transition-all"
                         >
                             <option>Easy</option>
                             <option>Medium</option>
@@ -190,7 +190,7 @@ export default function Interview() {
                 </div>
                 <button
                     onClick={generate} disabled={loading}
-                    className="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-600 disabled:opacity-50 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition-all shadow-lg shadow-indigo-500/20"
+                    className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition-all shadow-lg shadow-emerald-500/20"
                 >
                     <Sparkles size={15} /> {loading ? "Generating…" : "Generate questions"}
                 </button>
@@ -215,7 +215,7 @@ export default function Interview() {
                     <textarea
                         value={answer} onChange={(e) => setAnswer(e.target.value)}
                         placeholder="Write your answer here…"
-                        className="w-full h-44 bg-[#18181f] border border-[#27272e] rounded-xl p-4 text-sm text-[#f4f4f5] placeholder-[#52525b] outline-none focus:border-indigo-500/50 transition-all resize-none"
+                        className="w-full h-44 bg-[#18181f] border border-[#27272e] rounded-xl p-4 text-sm text-[#f4f4f5] placeholder-[#52525b] outline-none focus:border-emerald-500/50 transition-all resize-none"
                     />
                     <button
                         onClick={evaluate} disabled={evaluating}

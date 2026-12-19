@@ -1,3 +1,4 @@
+from flask import g
 from app.models.problem import Problem
 from app.models.submission import Submission
 from app.models.contest import Contest
@@ -11,17 +12,17 @@ class DashboardService:
 
         total_problems = Problem.query.count()
 
-        total_submissions = Submission.query.count()
+        total_submissions = Submission.query.filter_by(user_id=g.uid).count()
 
         total_contests = Contest.query.count()
 
-        latest_resume = ResumeAnalysis.query.order_by(
+        latest_resume = ResumeAnalysis.query.filter_by(user_id=g.uid).order_by(
 
             ResumeAnalysis.created_at.desc()
 
         ).first()
 
-        ats_score = 0
+        ats_score = None
 
         if latest_resume:
 

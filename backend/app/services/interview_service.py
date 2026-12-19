@@ -1,3 +1,4 @@
+import os
 import json
 
 from app.ai.ai_client import client
@@ -6,7 +7,7 @@ from app.interview.prompts import generate_questions_prompt, evaluate_answer_pro
 
 class InterviewService:
 
-    MODEL = "deepseek/deepseek-chat-v3-0324"
+    MODEL = os.getenv("AI_MODEL", "openai/gpt-4o-mini")
 
     @staticmethod
     def _ask_ai(prompt, max_tokens=800):
@@ -32,9 +33,11 @@ class InterviewService:
         raw = InterviewService._ask_ai(prompt)
         try:
             parsed = json.loads(raw)
-            questions = parsed.get("questions", parsed)
+            questions = parsed.get("questions") if isinstance(parsed, dict) else parsed
         except Exception:
-            questions = raw
+            questions = [raw]
+        if not isinstance(questions, list) or not questions:
+            return {"message": "Invalid interview response"}, 502
         return {"success": True, "questions": questions}, 200
 
     @staticmethod

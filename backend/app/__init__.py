@@ -39,6 +39,10 @@ def create_app():
     limiter.init_app(app)
 
     register_error_handlers(app)
+    from app.access import authorize
+    app.before_request(authorize)
+    from app.seed import seed
+    app.cli.add_command(seed)
 
     logger.info("Application Started Successfully.")
 
@@ -114,8 +118,8 @@ def create_app():
     from app.routes.dashboard import dashboard_bp
 
     app.register_blueprint(
-    dashboard_bp
-)
+        dashboard_bp
+    )
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(problem_bp)

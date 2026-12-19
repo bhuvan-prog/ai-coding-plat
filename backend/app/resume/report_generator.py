@@ -1,3 +1,4 @@
+from html import escape
 import os
 
 from reportlab.platypus import (
@@ -47,7 +48,7 @@ class ResumeReportGenerator:
 
         elements.append(
             Paragraph(
-                f"<b>ATS Score:</b> {result.get('ats_score', 0)}/100",
+                f"<b>ATS Score:</b> {escape(str(result.get('ats_score', 0)))}/100",
                 styles["Heading2"]
             )
         )
@@ -69,7 +70,7 @@ class ResumeReportGenerator:
 
         elements.append(
             Paragraph(
-                result.get("summary", ""),
+                escape(str(result.get("summary", ""))),
                 styles["BodyText"]
             )
         )
@@ -132,7 +133,7 @@ class ResumeReportGenerator:
 
                                 elements.append(
                                     Paragraph(
-                                        f"• <b>{k}</b>: {v}",
+                                        f"• <b>{escape(str(k))}</b>: {escape(str(v))}",
                                         styles["BodyText"]
                                     )
                                 )
@@ -141,7 +142,7 @@ class ResumeReportGenerator:
 
                             elements.append(
                                 Paragraph(
-                                    f"• {item}",
+                                    f"• {escape(str(item))}",
                                     styles["BodyText"]
                                 )
                             )
@@ -150,7 +151,7 @@ class ResumeReportGenerator:
 
                 elements.append(
                     Paragraph(
-                        str(data),
+                        escape(str(data)),
                         styles["BodyText"]
                     )
                 )

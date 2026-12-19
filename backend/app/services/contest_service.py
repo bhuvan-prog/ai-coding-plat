@@ -1,3 +1,11 @@
+from datetime import datetime as utc_clock
+
+
+def phase(contest):
+    now = utc_clock.utcnow()
+    return "Upcoming" if now < contest.start_time else "Ended" if now >= contest.end_time else "Active"
+
+
 from datetime import datetime
 
 from app.models.contest import Contest
@@ -67,7 +75,7 @@ class ContestService:
 
                     "difficulty": contest.difficulty,
 
-                    "status": contest.status,
+                    "status": phase(contest),
 
                     "start_time": contest.start_time,
 
@@ -114,7 +122,7 @@ class ContestService:
 
                 "duration": contest.duration,
 
-                "status": contest.status,
+                "status": phase(contest),
 
                 "start_time": contest.start_time,
 
@@ -203,6 +211,9 @@ class ContestService:
             "success": False,
             "message": "Contest not found"
         }, 404
+
+        if phase(contest) == "Ended":
+            return {"message": "Contest ended"}, 409
 
         existing = ContestRepository.get_registration(
         contest_id,

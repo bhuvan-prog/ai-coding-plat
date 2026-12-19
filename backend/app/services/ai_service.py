@@ -1,9 +1,10 @@
+import os
 from app.ai.ai_client import client
 
 
 class AIService:
 
-    MODEL = "deepseek/deepseek-chat-v3-0324"
+    MODEL = os.getenv("AI_MODEL", "openai/gpt-4o-mini")
 
     MAX_TOKENS = 500
 

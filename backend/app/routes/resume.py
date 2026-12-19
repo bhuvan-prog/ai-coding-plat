@@ -1,230 +1,49 @@
 import os
-
-from flask import Blueprint
-from flask import request
-from flask import send_file
+from tempfile import TemporaryDirectory
+from flask import Blueprint, request, send_file, abort, g
+from werkzeug.utils import secure_filename
 from app.models.resume_analysis import ResumeAnalysis
-
 from app.services.resume_service import ResumeService
 
-resume_bp = Blueprint(
-
-    "resume",
-
-    __name__,
-
-    url_prefix="/api/resume"
-
-)
-
-
-# ----------------------------------------
-# Analyze Resume
-# ----------------------------------------
-
-@resume_bp.route(
-
-    "/analyze",
-
-    methods=["POST"]
-
-)
-
-def analyze():
-
-    if "resume" not in request.files:
-
-        return {
-
-            "success": False,
-
-            "message": "Resume file missing"
-
-        }, 400
-
-    if "user_id" not in request.form:
-
-        return {
-
-            "success": False,
-
-            "message": "user_id missing"
-
-        }, 400
-
-    file = request.files["resume"]
-
-    user_id = int(request.form["user_id"])
-
-    os.makedirs(
-
-        "uploads",
-
-        exist_ok=True
-
-    )
-
-    path = os.path.join(
-
-        "uploads",
-
-        file.filename
-
-    )
-
-    file.save(path)
-
-    return ResumeService.analyze(
-
-        path,
-
-        user_id
-
-    )
-
-
-# ----------------------------------------
-# Job Match
-# ----------------------------------------
-
-@resume_bp.route(
-
-    "/match",
-
-    methods=["POST"]
-
-)
-
-def match():
-
-    if "resume" not in request.files:
-
-        return {
-
-            "success": False,
-
-            "message": "Resume file missing"
-
-        }, 400
-
-    if "job_description" not in request.form:
-
-        return {
-
-            "success": False,
-
-            "message": "Job Description missing"
-
-        }, 400
-
-    file = request.files["resume"]
-
-    jd = request.form["job_description"]
-
-    os.makedirs(
-
-        "uploads",
-
-        exist_ok=True
-
-    )
-
-    path = os.path.join(
-
-        "uploads",
-
-        file.filename
-
-    )
-
-    file.save(path)
-
-    return ResumeService.match(
-
-        path,
-
-        jd
-
-    )
-
-
-# ----------------------------------------
-# Resume History
-# ----------------------------------------
-
-@resume_bp.route(
-
-    "/history/<int:user_id>",
-
-    methods=["GET"]
-
-)
-
+resume_bp = Blueprint("resume", __name__, url_prefix="/api/resume")
+
+
+@resume_bp.post("/analyze")
+@resume_bp.post("/match")
+def process():
+    file = request.files.get("resume")
+    name = secure_filename(file.filename or "") if file else ""
+    if not name.lower().endswith((".pdf", ".docx")) or len(name) > 180:
+        abort(400, "Choose a PDF or DOCX document")
+    with TemporaryDirectory() as folder:
+        path = os.path.join(folder, name)
+        file.save(path)
+        if request.path.endswith("/match"):
+            jd = request.form.get("job_description", "").strip()
+            if not jd:
+                abort(400, "Job description required")
+            return ResumeService.match(path, jd)
+        return ResumeService.analyze(path, g.uid)
+
+
+@resume_bp.get("/history/<int:user_id>")
 def history(user_id):
-
     return ResumeService.history(user_id)
 
 
-# ----------------------------------------
-# Resume Details
-# ----------------------------------------
+def owned(resume_id):
+    return ResumeAnalysis.query.filter_by(id=resume_id, user_id=g.uid).first_or_404()
 
-@resume_bp.route(
 
-    "/details/<int:resume_id>",
-
-    methods=["GET"]
-
-)
-
+@resume_bp.get("/details/<int:resume_id>")
 def details(resume_id):
-
-    return ResumeService.details(
-
-        resume_id
-
-    )
+    owned(resume_id)
+    return ResumeService.details(resume_id)
 
 
-# ----------------------------------------
-# Download PDF Report
-# ----------------------------------------
-@resume_bp.route(
-
-    "/report/<int:resume_id>",
-
-    methods=["GET"]
-
-)
-
+@resume_bp.get("/report/<int:resume_id>")
 def report(resume_id):
-
-    resume = ResumeAnalysis.query.get(resume_id)
-
-    if not resume:
-
-        return {
-
-            "success": False,
-
-            "message": "Resume not found"
-
-        },404
-
-    if not os.path.isfile(resume.report_path):
-
-        return {
-
-            "success": False,
-
-            "message": f"Report file not found: {resume.report_path}"
-
-        },404
-
-    return send_file(
-
-        resume.report_path,
-
-        as_attachment=True
-
-    )
+    path = owned(resume_id).report_path
+    if not path or not os.path.isfile(path):
+        abort(404)
+    return send_file(path, as_attachment=True, download_name="analysis.pdf")

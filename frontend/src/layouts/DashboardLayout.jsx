@@ -4,11 +4,11 @@ import { Outlet } from "react-router-dom";
 
 export default function DashboardLayout() {
   return (
-    <div className="bg-[#07070a] min-h-screen">
+    <div className="bg-[#030605] min-h-screen">
       <Sidebar />
-      <div className="ml-[220px] flex flex-col min-h-screen">
+      <div className="md:ml-[220px] flex flex-col min-h-screen">
         <Navbar />
-        <main className="flex-1 p-6 lg:p-8">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

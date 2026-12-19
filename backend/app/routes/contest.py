@@ -1,3 +1,4 @@
+from flask import g
 from flask import Blueprint
 from flask import request
 
@@ -21,7 +22,7 @@ contest_bp = Blueprint(
 def create():
 
     return ContestService.create(
-        request.get_json()
+        {**request.get_json(), "created_by": g.uid}
     )
 
 
@@ -81,7 +82,7 @@ def register(contest_id):
 
         contest_id,
 
-        data["user_id"]
+        g.uid
 
     )
 
@@ -98,7 +99,7 @@ def unregister(contest_id):
 
         contest_id,
 
-        data["user_id"]
+        g.uid
 
     )
 

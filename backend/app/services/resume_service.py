@@ -1,3 +1,4 @@
+from uuid import uuid4
 import os
 import json
 
@@ -14,7 +15,7 @@ from app.repositories.resume_repository import ResumeRepository
 
 class ResumeService:
 
-    MODEL = "deepseek/deepseek-chat-v3-0324"
+    MODEL = os.getenv("AI_MODEL", "openai/gpt-4o-mini")
     MAX_TOKENS = 1200
     TEMPERATURE = 0.2
 
@@ -52,14 +53,14 @@ class ResumeService:
 
         content = content.strip()
 
+        from werkzeug.exceptions import BadGateway
         try:
-            return json.loads(content)
-
-        except Exception:
-
-            return {
-                "raw_response": content
-            }
+            parsed = json.loads(content)
+        except ValueError as error:
+            raise BadGateway("Invalid AI response") from error
+        if not isinstance(parsed, dict):
+            raise BadGateway("Invalid AI response")
+        return parsed
 
     @staticmethod
     def analyze(file_path, user_id):
@@ -72,6 +73,14 @@ class ResumeService:
 
         result = ResumeService._ask_ai(prompt)
 
+        from werkzeug.exceptions import BadGateway
+        if not isinstance(result.get("ats_score"), (int, float)):
+            raise BadGateway("Missing ATS score")
+        for key in ("skills", "missing_skills", "strengths", "improvements"):
+            if not isinstance(result.get(key), list):
+                result[key] = []
+            result[key] = [str(item) for item in result[key]]
+        result["summary"] = str(result.get("summary", ""))
         # --------------------------
         # Create Reports Folder
         # --------------------------
@@ -99,7 +108,7 @@ class ResumeService:
 
         report_path = os.path.join(
             report_folder,
-            f"{filename}.pdf"
+            f"{uuid4().hex}.pdf"
         )
 
         # --------------------------
@@ -162,7 +171,7 @@ class ResumeService:
 
             "analysis": result,
 
-            "report": report_path
+            "report": f"/api/resume/report/{resume.id}"
 
         }, 200
 
@@ -213,7 +222,7 @@ class ResumeService:
 
                 "missing_skills": resume.missing_skills,
 
-                "report": resume.report_path,
+                "report": f"/api/resume/report/{resume.id}",
 
                 "created_at": resume.created_at
 
@@ -244,6 +253,6 @@ class ResumeService:
 
             "analysis": resume.raw_analysis,
 
-            "report": resume.report_path
+            "report": f"/api/resume/report/{resume.id}"
 
         }, 200

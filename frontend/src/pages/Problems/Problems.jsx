@@ -8,13 +8,13 @@ import Badge from "../../components/ui/Badge";
 const diffMap = { Easy: "easy", Medium: "medium", Hard: "hard" };
 const tagColors = {
   "Array": "bg-blue-500/8 text-blue-400 border-blue-500/15",
-  "Hash Map": "bg-purple-500/8 text-purple-400 border-purple-500/15",
+  "Hash Map": "bg-emerald-500/8 text-emerald-400 border-emerald-500/15",
   "Stack": "bg-orange-500/8 text-orange-400 border-orange-500/15",
   "Dynamic Programming": "bg-pink-500/8 text-pink-400 border-pink-500/15",
   "Two Pointers": "bg-teal-500/8 text-teal-400 border-teal-500/15",
   "Binary Search": "bg-cyan-500/8 text-cyan-400 border-cyan-500/15",
 };
-const tagColor = (tag) => tagColors[tag] ?? "bg-white/5 text-[#62627a] border-white/8";
+const tagColor = (tag) => tagColors[tag] ?? "bg-white/5 text-[#90ab9c] border-white/8";
 
 export default function Problems() {
   const [problems, setProblems] = useState([]);
@@ -45,16 +45,16 @@ export default function Problems() {
       {/* Header */}
       <div>
         <h1 className="text-[28px] font-black text-white tracking-tight">Problems</h1>
-        <p className="text-[#62627a] mt-1 text-sm">Solve coding interview questions and track your progress</p>
+        <p className="text-[#90ab9c] mt-1 text-sm">Solve coding interview questions and track your progress</p>
       </div>
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3 items-center">
         <div className="relative flex-1 min-w-[220px] max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#3a3a50]" size={14} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#819e8d]" size={14} />
           <input value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Search problems…"
-            className="w-full bg-[#0f0f14] border border-[#222230] rounded-xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-[#3a3a50] outline-none focus:border-indigo-500/50 transition-all" />
+            className="w-full bg-[#09120e] border border-[#20372c] rounded-xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-[#819e8d] outline-none focus:border-emerald-500/50 transition-all" />
         </div>
         <div className="flex gap-2">
           {["All", "Easy", "Medium", "Hard"].map(d => (
@@ -64,8 +64,8 @@ export default function Problems() {
                   ? d === "Easy" ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
                     : d === "Medium" ? "bg-amber-500/15 border-amber-500/30 text-amber-400"
                     : d === "Hard" ? "bg-red-500/15 border-red-500/30 text-red-400"
-                    : "bg-indigo-500/15 border-indigo-500/30 text-indigo-400"
-                  : "bg-[#0f0f14] border-[#222230] text-[#62627a] hover:border-[#2e2e40] hover:text-[#a1a1b5]"
+                    : "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
+                  : "bg-[#09120e] border-[#20372c] text-[#90ab9c] hover:border-[#365445] hover:text-[#b7cdc0]"
               }`}>
               {d} <span className="opacity-60 ml-1">{counts[d]}</span>
             </button>
@@ -74,11 +74,11 @@ export default function Problems() {
       </div>
 
       {/* Table */}
-      <div className="bg-[#0f0f14] border border-[#222230] rounded-2xl overflow-hidden">
+      <div className="bg-[#09120e] border border-[#20372c] rounded-2xl overflow-hidden">
         {/* Head */}
-        <div className="grid grid-cols-[1fr_130px_160px_110px] px-6 py-3 border-b border-[#1d1d26] bg-[#0a0a0f]">
+        <div className="grid grid-cols-[1fr_130px_160px_110px] px-6 py-3 border-b border-[#16291f] bg-[#050b08]">
           {["Problem", "Difficulty", "Tags", ""].map((h, i) => (
-            <div key={i} className="text-[10px] font-semibold text-[#3a3a50] uppercase tracking-widest flex items-center gap-1.5">
+            <div key={i} className="text-[10px] font-semibold text-[#819e8d] uppercase tracking-widest flex items-center gap-1.5">
               {i === 0 && <Filter size={10} />}{h}
             </div>
           ))}
@@ -86,19 +86,19 @@ export default function Problems() {
 
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#16161d] border border-[#222230] flex items-center justify-center mb-4">
-              <Code2 size={22} className="text-[#3a3a50]" />
+            <div className="w-14 h-14 rounded-2xl bg-[#101e18] border border-[#20372c] flex items-center justify-center mb-4">
+              <Code2 size={22} className="text-[#819e8d]" />
             </div>
-            <p className="text-[#a1a1b5] font-semibold">No problems found</p>
-            <p className="text-[#3a3a50] text-sm mt-1">Try a different search or filter</p>
+            <p className="text-[#b7cdc0] font-semibold">No problems found</p>
+            <p className="text-[#819e8d] text-sm mt-1">Try a different search or filter</p>
           </div>
         ) : (
-          <div className="divide-y divide-[#1d1d26]">
+          <div className="divide-y divide-[#16291f]">
             {filtered.map((problem, idx) => (
               <div key={problem.id}
                 className="grid grid-cols-[1fr_130px_160px_110px] px-6 py-4 hover:bg-white/2 transition-colors group items-center">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="text-[11px] text-[#3a3a50] font-mono w-5 flex-shrink-0">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="text-[11px] text-[#819e8d] font-mono w-5 flex-shrink-0">{String(idx + 1).padStart(2, "0")}</span>
                   <span className="text-[13px] font-semibold text-white truncate">{problem.title}</span>
                 </div>
                 <div><Badge variant={diffMap[problem.difficulty] ?? "default"}>{problem.difficulty}</Badge></div>
@@ -109,7 +109,7 @@ export default function Problems() {
                 </div>
                 <div>
                   <Link to={`/problems/${problem.id}`}
-                    className="inline-flex items-center gap-1.5 text-[12px] font-semibold bg-indigo-500/10 hover:bg-indigo-500 text-indigo-400 hover:text-white border border-indigo-500/20 hover:border-indigo-500 px-3.5 py-1.5 rounded-lg transition-all duration-200">
+                    className="inline-flex items-center gap-1.5 text-[12px] font-semibold bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-white border border-emerald-500/20 hover:border-emerald-500 px-3.5 py-1.5 rounded-lg transition-all duration-200">
                     Solve <ArrowRight size={12} />
                   </Link>
                 </div>
@@ -120,9 +120,9 @@ export default function Problems() {
 
         {/* Footer */}
         {filtered.length > 0 && (
-          <div className="px-6 py-3 border-t border-[#1d1d26] bg-[#0a0a0f] flex items-center gap-2">
+          <div className="px-6 py-3 border-t border-[#16291f] bg-[#050b08] flex items-center gap-2">
             <CheckCircle size={12} className="text-emerald-400" />
-            <span className="text-[11px] text-[#62627a]">Showing {filtered.length} of {problems.length} problems</span>
+            <span className="text-[11px] text-[#90ab9c]">Showing {filtered.length} of {problems.length} problems</span>
           </div>
         )}
       </div>

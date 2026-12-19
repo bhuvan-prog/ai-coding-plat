@@ -1,49 +1,14 @@
-from flask import jsonify
-
-from app.utils.logger import logger
+from flask import current_app
+from werkzeug.exceptions import HTTPException
 
 
 def register_error_handlers(app):
-
-    @app.errorhandler(404)
-    def not_found(error):
-
-        logger.warning(
-            f"404 Error : {error}"
-        )
-
-        return jsonify({
-
-            "success": False,
-
-            "message": "Resource not found"
-
-        }), 404
-
-    @app.errorhandler(500)
-    def internal_server_error(error):
-
-        logger.error(
-            f"500 Error : {error}"
-        )
-
-        return jsonify({
-
-            "success": False,
-
-            "message": "Internal Server Error"
-
-        }), 500
-
     @app.errorhandler(Exception)
     def handle_exception(error):
-
-        logger.exception(error)
-
-        return jsonify({
-
-            "success": False,
-
-            "message": str(error)
-
-        }), 500
+        if isinstance(error, HTTPException):
+            response = error.get_response()
+            response.data = current_app.json.dumps(dict(success=False, message=error.description))
+            response.content_type = "application/json"
+            return response
+        current_app.logger.error("Request failed (%s)", type(error).__name__)
+        return {"success": False, "message": "Internal server error"}, 500

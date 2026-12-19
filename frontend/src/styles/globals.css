@@ -1,26 +1,42 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
-:root {
-  --bg:        #07070a;
-  --surface:   #0f0f14;
-  --surface-2: #16161d;
-  --surface-3: #1d1d26;
-  --border:    #222230;
-  --border-2:  #2e2e40;
-  --accent:    #6366f1;
-  --accent-2:  #818cf8;
-  --violet:    #8b5cf6;
-  --emerald:   #10b981;
-  --amber:     #f59e0b;
-  --red:       #ef4444;
-  --text:      #f1f1f5;
-  --text-2:    #a1a1b5;
-  --text-3:    #62627a;
-  --glow:      rgba(99,102,241,0.18);
+@theme {
+  --color-emerald-500: #08734a;
+  --color-emerald-600: #075f40;
 }
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  color-scheme: dark;
+  --bg: #030605;
+  --surface: #09120e;
+  --surface-2: #101e18;
+  --surface-3: #16291f;
+  --border: #20372c;
+  --border-2: #365445;
+  --accent: #34d399;
+  --accent-2: #6ee7b7;
+  --text: #f1fff7;
+  --text-2: #b7cdc0;
+  --text-3: #90ab9c;
+}
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; }
+.hero { background: radial-gradient(ellipse at right top, #105437, transparent 70%), #08170f; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: repeating-radial-gradient(circle at 95% 130%, transparent 0 19px, #70ffc738 20px, transparent 21px);
+  mask-image: linear-gradient(90deg, transparent 25%, black);
+}
+button:enabled { cursor: pointer; }
+:focus-visible { outline: 2px solid #6ee7b7 !important; outline-offset: 3px; }
+@media (max-width: 767px) {
+  .workspace-nav { position: relative; width: 100%; height: auto; }
+  .workspace-nav > div, .workspace-nav nav > p { display: none; }
+  .workspace-nav nav { display: flex; padding: .5rem; overflow-x: auto; }
+  .workspace-nav a { white-space: nowrap; flex-shrink: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
 html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
@@ -33,4 +49,4 @@ body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
-::selection { background: rgba(99,102,241,0.25); color: #fff; }
+::selection { background: rgba(16,185,129,0.25); color: #fff; }
