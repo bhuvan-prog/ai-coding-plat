@@ -92,7 +92,7 @@ export default function ProblemDetails() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-[420px_1fr] gap-4">
+      <div className="grid xl:grid-cols-[420px_minmax(0,1fr)] gap-4">
         {/* Left: description + test cases */}
         <div className="bg-[#09120e] border border-[#20372c] rounded-2xl overflow-hidden flex flex-col">
           {/* Tabs */}
@@ -130,7 +130,7 @@ export default function ProblemDetails() {
         {/* Right: editor */}
         <div className="bg-[#09120e] border border-[#20372c] rounded-2xl overflow-hidden flex flex-col">
           {/* Editor toolbar */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#16291f] bg-[#050b08]">
+          <div className="flex flex-wrap gap-2 items-center justify-between px-4 py-3 border-b border-[#16291f] bg-[#050b08]">
             <select value={language} onChange={e => handleLanguageChange(e.target.value)}
               className="bg-[#101e18] border border-[#20372c] text-[12px] px-3 py-1.5 rounded-lg text-white outline-none focus:border-emerald-500/50">
               <option value="python">Python</option>

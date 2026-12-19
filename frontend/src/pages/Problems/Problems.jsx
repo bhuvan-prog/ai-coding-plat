@@ -56,10 +56,10 @@ export default function Problems() {
             placeholder="Search problems…"
             className="w-full bg-[#09120e] border border-[#20372c] rounded-xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-[#819e8d] outline-none focus:border-emerald-500/50 transition-all" />
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {["All", "Easy", "Medium", "Hard"].map(d => (
             <button key={d} onClick={() => setDifficulty(d)}
-              className={`px-4 py-2.5 rounded-xl text-[12px] font-semibold border transition-all ${
+              className={`px-2 sm:px-4 py-2.5 rounded-xl text-[12px] font-semibold border transition-all ${
                 difficulty === d
                   ? d === "Easy" ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
                     : d === "Medium" ? "bg-amber-500/15 border-amber-500/30 text-amber-400"
@@ -76,7 +76,7 @@ export default function Problems() {
       {/* Table */}
       <div className="bg-[#09120e] border border-[#20372c] rounded-2xl overflow-hidden">
         {/* Head */}
-        <div className="grid grid-cols-[1fr_130px_160px_110px] px-6 py-3 border-b border-[#16291f] bg-[#050b08]">
+        <div className="hidden lg:grid grid-cols-[1fr_130px_160px_110px] px-6 py-3 border-b border-[#16291f] bg-[#050b08]">
           {["Problem", "Difficulty", "Tags", ""].map((h, i) => (
             <div key={i} className="text-[10px] font-semibold text-[#819e8d] uppercase tracking-widest flex items-center gap-1.5">
               {i === 0 && <Filter size={10} />}{h}
@@ -96,13 +96,13 @@ export default function Problems() {
           <div className="divide-y divide-[#16291f]">
             {filtered.map((problem, idx) => (
               <div key={problem.id}
-                className="grid grid-cols-[1fr_130px_160px_110px] px-6 py-4 hover:bg-white/2 transition-colors group items-center">
-                <div className="flex items-center gap-3 min-w-0">
+                className="grid grid-cols-[minmax(0,1fr)_auto] gap-y-2 lg:grid-cols-[1fr_130px_160px_110px] px-4 lg:px-6 py-4 hover:bg-white/2 transition-colors group items-center">
+                <div className="flex items-center gap-3 min-w-0 max-lg:col-span-2">
                   <span className="text-[11px] text-[#819e8d] font-mono w-5 flex-shrink-0">{String(idx + 1).padStart(2, "0")}</span>
-                  <span className="text-[13px] font-semibold text-white truncate">{problem.title}</span>
+                  <span className="text-[13px] font-semibold text-white break-words min-w-0">{problem.title}</span>
                 </div>
                 <div><Badge variant={diffMap[problem.difficulty] ?? "default"}>{problem.difficulty}</Badge></div>
-                <div className="flex flex-wrap gap-1">
+                <div className="hidden lg:flex flex-wrap gap-1">
                   {(problem.tags || "").split(",").slice(0, 2).map(t => t.trim()).filter(Boolean).map(tag => (
                     <span key={tag} className={`text-[10px] px-2 py-0.5 rounded-full border font-medium ${tagColor(tag)}`}>{tag}</span>
                   ))}
