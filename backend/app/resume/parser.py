@@ -35,13 +35,18 @@ class ResumeParser:
 
     @staticmethod
     def extract_text(file_path):
-
-        if file_path.lower().endswith(".pdf"):
-
-            return ResumeParser.parse_pdf(file_path)
-
-        if file_path.lower().endswith(".docx"):
-
-            return ResumeParser.parse_docx(file_path)
-
-        raise ValueError("Unsupported file format")
+        from zipfile import ZipFile
+        from werkzeug.exceptions import BadRequest
+        try:
+            if file_path.lower().endswith(".pdf"):
+                text = ResumeParser.parse_pdf(file_path)
+            else:
+                with ZipFile(file_path) as archive:
+                    if sum(f.file_size for f in archive.infolist()) > 20_000_000:
+                        raise ValueError("Document too large")
+                text = ResumeParser.parse_docx(file_path)
+        except Exception as exc:
+            raise BadRequest("Choose a readable PDF or DOCX document") from exc
+        if not text.strip() or len(text) > 40000:
+            raise BadRequest("Upload a text résumé of up to 40,000 characters")
+        return text

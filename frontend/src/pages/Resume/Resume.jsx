@@ -21,7 +21,7 @@ export default function Resume() {
       setLoading(true);
       const res = await analyzeResume(form);
       setResult(res.analysis);
-      toast.success("Resume analyzed successfully");
+      toast.success(res.analysis.practice ? "Section checklist ready" : "Resume analyzed successfully");
     } catch (e) {
       toast.error(e.response?.data?.message || "Analysis failed");
     } finally { setLoading(false); }
@@ -75,7 +75,7 @@ export default function Resume() {
             </div>
           )}
 
-          <p className="text-xs text-[var(--text-2)] mb-3">Analysis sends extracted text to OpenRouter and its AI provider. Your report is saved in Profile. Remove sensitive details before uploading.</p>
+          <p className="text-xs text-[var(--text-2)] mb-3">Analysis sends extracted text to the configured AI gateway and model provider. Your report is saved in Profile. Remove sensitive details before uploading.</p>
           <button onClick={upload} disabled={loading || !file}
             className="w-full py-3 rounded-xl text-[13px] font-bold bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
             {loading
@@ -115,7 +115,7 @@ export default function Resume() {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <BarChart2 size={16} className="text-emerald-400" />
-                  <h2 className="text-[16px] font-black text-white">ATS Score</h2>
+                  <h2 className="text-[16px] font-black text-white">{result.practice ? "Section checklist" : "ATS Score"}</h2>
                 </div>
                 <p className="text-[13px] text-[#b7cdc0] leading-relaxed max-w-sm">{result.summary}</p>
                 <div className="mt-3 flex gap-2">

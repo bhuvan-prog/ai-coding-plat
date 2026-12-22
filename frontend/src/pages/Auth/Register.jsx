@@ -10,7 +10,7 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const [showPwd, setShowPwd] = useState(false);
   const [showCpwd, setShowCpwd] = useState(false);
-  const { register, handleSubmit, watch, formState: { errors } } = useForm();
+  const { register, handleSubmit, formState: { errors } } = useForm();
 
   async function onSubmit(data) {
     try {
@@ -69,7 +69,7 @@ export default function Register() {
           <label className="block text-[12px] font-medium text-[#b7cdc0] mb-2">Confirm password</label>
           <div className="relative">
             <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#819e8d]" />
-            <input type={showCpwd ? "text" : "password"} {...register("confirmPassword", { required: "Required", validate: v => v === watch("password") || "Passwords don't match" })} placeholder="Re-enter password" className={`${field} pr-11 ${eb(errors.confirmPassword)}`} />
+            <input type={showCpwd ? "text" : "password"} {...register("confirmPassword", { required: "Required", validate: (v, values) => v === values.password || "Passwords don't match" })} placeholder="Re-enter password" className={`${field} pr-11 ${eb(errors.confirmPassword)}`} />
             <button type="button" aria-label="Toggle confirmation visibility" onClick={() => setShowCpwd(!showCpwd)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#819e8d] hover:text-[#b7cdc0] transition-colors">{showCpwd ? <EyeOff size={15} /> : <Eye size={15} />}</button>
           </div>
           {errors.confirmPassword && <p className="text-red-400 text-[11px] mt-1.5">{errors.confirmPassword.message}</p>}

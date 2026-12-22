@@ -11,11 +11,6 @@ import Badge from "../../components/ui/Badge";
 const statusVariant = { Active: "active", Upcoming: "upcoming", Ended: "ended" };
 const diffVariant   = { Easy: "easy", Medium: "medium", Hard: "hard" };
 
-const statusDot = {
-  Active:   "bg-emerald-400",
-  Upcoming: "bg-blue-400",
-  Ended:    "bg-[#819e8d]",
-};
 
 export default function Contest() {
   const [contests, setContests] = useState([]);

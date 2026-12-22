@@ -1,3 +1,4 @@
+from app.usage import reserve
 import os
 
 from flask import request, g, abort
@@ -7,8 +8,13 @@ from app.models.user import User
 
 
 def authorize():
+    if request.method == "POST" and request.path.startswith(("/api/ai/", "/api/interview/")):
+        if request.content_length and request.content_length > 64000:
+            abort(413)
     if not request.blueprint or request.method == "OPTIONS":
         return
+    if request.is_json and not isinstance(request.get_json(), dict):
+        abort(400, "Expected a JSON object")
     action = request.endpoint.split(".")[-1]
     if request.blueprint == "auth" and action in ("login", "register"):
         return
@@ -26,5 +32,9 @@ def authorize():
     if request.path == "/api/submissions" and request.method in ("GET", "HEAD") and user.role != "admin":
         abort(403)
     if request.path.startswith(("/api/ai/", "/api/interview/", "/api/resume/")) and request.method == "POST":
-        if not os.getenv("OPENROUTER_API_KEY"):
+        if not (os.getenv("OPENROUTER_API_KEY") or os.getenv("SANDBOX_SNAPSHOT")):
             return {"message": "AI provider is not configured"}, 503
+    if request.method == "POST" and request.blueprint in (
+        "execution", "submission", "ai", "resume", "interview"
+    ):
+        reserve(g.uid)

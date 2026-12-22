@@ -16,6 +16,8 @@ class Config:
         port=int(os.getenv("MYSQL_PORT", 3306)), database=os.environ["MYSQL_DB"]
     )
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
+    if os.getenv("DATABASE_URL", "").startswith("postgresql+psycopg"):
+        SQLALCHEMY_ENGINE_OPTIONS["connect_args"] = {"prepare_threshold": None, "connect_timeout": 8}
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024
     RATELIMIT_STORAGE_URI = os.getenv("REDIS_URL", "memory://")
     RATELIMIT_DEFAULT = "120 per minute"

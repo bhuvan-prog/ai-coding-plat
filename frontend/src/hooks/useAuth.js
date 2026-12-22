@@ -8,7 +8,7 @@ import {
 
 AuthContext
 
-} from "../context/AuthContext";
+} from "../context/session";
 
 export default function useAuth(){
 

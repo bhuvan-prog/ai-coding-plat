@@ -7,6 +7,10 @@ from app.models import Problem
 @click.command("seed")
 @with_appcontext
 def seed():
+    seed_examples()
+
+
+def seed_examples():
     examples = [
         ("Add two integers", "Print the sum of two space-separated integers.",
          "Math", [("2 3", "5"), ("-10 9", "-1"), ("0 0", "0")]),

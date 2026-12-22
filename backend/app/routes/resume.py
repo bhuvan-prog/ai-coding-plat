@@ -43,7 +43,12 @@ def details(resume_id):
 
 @resume_bp.get("/report/<int:resume_id>")
 def report(resume_id):
-    path = owned(resume_id).report_path
-    if not path or not os.path.isfile(path):
-        abort(404)
-    return send_file(path, as_attachment=True, download_name="analysis.pdf")
+    from io import BytesIO
+    from app.resume.report_generator import ResumeReportGenerator
+    analysis = owned(resume_id).raw_analysis
+    with TemporaryDirectory() as folder:
+        path = os.path.join(folder, "analysis.pdf")
+        ResumeReportGenerator.generate(analysis, path)
+        with open(path, "rb") as report_file:
+            data = BytesIO(report_file.read())
+    return send_file(data, mimetype="application/pdf", as_attachment=True, download_name="analysis.pdf")

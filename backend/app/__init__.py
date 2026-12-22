@@ -101,6 +101,7 @@ def create_app():
         from app.models.contest_problem import ContestProblem
         from app.models.contest_registration import ContestRegistration
 
+        from app.usage import RequestBudget
         db.create_all()
 
     # ======================================

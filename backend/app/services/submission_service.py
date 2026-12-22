@@ -9,6 +9,8 @@ from app.services.execution_service import ExecutionService
 class SubmissionService:
     @staticmethod
     def create(data):
+        if type(data.get("problem_id")) is not int:
+            abort(400, "A problem ID is required")
         problem = db.get_or_404(Problem, data.get("problem_id"))
         cases = problem.test_cases
         if not cases or len(cases) > 10:

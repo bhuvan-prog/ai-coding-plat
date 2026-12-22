@@ -40,7 +40,7 @@ export default function Dashboard() {
         </Link>
       </section>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {[["Solved",solved.size],["Submissions",stats.submissions],["Contests",stats.contests],["Latest ATS score",stats.ats_score ?? "—"]].map(([label,value]) =>
+        {[["Solved",solved.size],["Submissions",stats.submissions],["Contests",stats.contests],["Latest résumé score",stats.ats_score ?? "—"]].map(([label,value]) =>
           <div className="panel p-5" key={label}><p className="text-sm text-[var(--text-2)]">{label}</p><p className="mt-3 text-3xl font-semibold tabular-nums">{value}</p></div>)}
       </div>
       <div className="grid lg:grid-cols-5 gap-5">

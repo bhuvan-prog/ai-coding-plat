@@ -1,6 +1,6 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { MessageSquare, Sparkles, Send, ChevronDown, ChevronUp } from "lucide-react";
+import { MessageSquare, Sparkles, Send } from "lucide-react";
 
 import { generateQuestions, evaluateAnswer } from "../../services/interviewService";
 
@@ -26,6 +26,7 @@ export default function Interview() {
             setEvaluation(null);
             const res = await generateQuestions({ company, role, level });
             setQuestions(res.questions);
+            if (res.practice) toast("Practice questions · AI unavailable");
             toast.success("Questions generated");
         } catch {
             toast.error("Generation failed — check your API key");
@@ -229,7 +230,7 @@ export default function Interview() {
             {/* Evaluation result */}
             {evaluation && (
                 <div className="bg-[#09120e] border border-[#20372c] rounded-2xl p-6">
-                    <h2 className="text-base font-semibold text-[#f4f4f5] mb-5">AI Feedback</h2>
+                    <h2 className="text-base font-semibold text-[#f4f4f5] mb-5">Answer feedback</h2>
                     {renderEvaluation()}
                 </div>
             )}

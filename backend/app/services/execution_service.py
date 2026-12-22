@@ -18,6 +18,9 @@ class ExecutionService:
         if not isinstance(stdin, str) or len(stdin.encode()) > 32000:
             raise BadRequest("Provide up to 32 KB of input")
         url = os.getenv("JUDGE0_URL")
+        if not url and os.getenv("SANDBOX_SNAPSHOT"):
+            from app.execution.sandbox import run
+            return run(language, source, stdin), 200
         if not url:
             raise ServiceUnavailable("Code runner is not configured")
         headers = {}

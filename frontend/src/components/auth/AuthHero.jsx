@@ -1,4 +1,4 @@
-import { Brain, Code2, Trophy, FileText, Star, TrendingUp } from "lucide-react";
+import { Brain, Code2, Trophy, FileText, Star } from "lucide-react";
 
 const stats = [
   { label: "Practice", value: "01" },

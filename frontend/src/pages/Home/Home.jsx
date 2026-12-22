@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Zap, Code2, FileText, Brain, MessageSquare, Trophy, ArrowRight, CheckCircle, Star, Users, TrendingUp, Shield } from "lucide-react";
+import { Zap, Code2, FileText, Brain, MessageSquare, ArrowRight, CheckCircle, Users, TrendingUp, Shield } from "lucide-react";
 
 const features = [
   { icon: Code2,        title: "Coding Problems",   desc: "Practice problems with AI-powered hints.", color: "text-emerald-400", glow: "from-emerald-500/20 to-emerald-500/0", border: "border-emerald-500/15" },

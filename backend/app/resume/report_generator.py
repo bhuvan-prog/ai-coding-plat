@@ -33,7 +33,7 @@ class ResumeReportGenerator:
 
         elements.append(
             Paragraph(
-                "AI Resume Analysis Report",
+                "Resume Analysis Report",
                 styles["Title"]
             )
         )
@@ -43,12 +43,12 @@ class ResumeReportGenerator:
         )
 
         # --------------------------
-        # ATS Score
+        # Resume Score
         # --------------------------
 
         elements.append(
             Paragraph(
-                f"<b>ATS Score:</b> {escape(str(result.get('ats_score', 0)))}/100",
+                f"<b>Resume Score:</b> {escape(str(result.get('ats_score', 0)))}/100",
                 styles["Heading2"]
             )
         )

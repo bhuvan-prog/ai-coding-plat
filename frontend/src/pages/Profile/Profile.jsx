@@ -11,10 +11,9 @@ async function downloadReport(id) {
 }
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { User, Mail, Shield, Code2, FileText, Award, TrendingUp, CheckCircle2, XCircle, Clock } from "lucide-react";
+import { Mail, Shield, Code2, FileText, Award, TrendingUp, Clock } from "lucide-react";
 import { getProfile, getResumeHistory, getSubmissions } from "../../services/profileService";
 import Loader from "../../components/ui/Loader";
-import Badge from "../../components/ui/Badge";
 
 const verdictStyle = {
   "Accepted":     "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
@@ -151,7 +150,7 @@ export default function Profile() {
                       <button className="text-xs text-emerald-300" onClick={()=>downloadReport(item.id)}>Download PDF</button>
                     </div>
                     <span className={`text-[12px] font-bold px-3 py-1 rounded-full border ${bg} ${color} flex-shrink-0`}>
-                      ATS {score}
+                      Score {score}
                     </span>
                   </div>
                 );

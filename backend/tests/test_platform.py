@@ -71,3 +71,14 @@ class PlatformTest(unittest.TestCase):
         response = self.client.post("/api/interview/generate", headers=self.headers,
                                     json=dict(company="Example", role="Engineer", level="Junior"))
         self.assertEqual(response.json["questions"][0]["question"], "What is a list?")
+
+    def test_bad_execution_payload(self):
+        response = self.client.post("/api/execute", headers=self.headers, json=[])
+        self.assertEqual(response.status_code, 400)
+
+    @patch.dict(os.environ, {"OPENROUTER_API_KEY": "mock"})
+    def test_invalid_pdf(self):
+        from io import BytesIO
+        response = self.client.post("/api/resume/analyze", headers=self.headers,
+                                    data={"resume": (BytesIO(b"invalid"), "bad.pdf")})
+        self.assertEqual(response.status_code, 400)

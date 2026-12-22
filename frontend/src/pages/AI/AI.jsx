@@ -33,7 +33,7 @@ export default function AI() {
         case "optimize":   res = await optimizeCode(code);            setResult(res.optimization); break;
       }
       toast.success("Done");
-    } catch { toast.error("AI request failed — check your API key"); }
+    } catch (error) { toast.error(error.response?.data?.message || "AI request failed. Try again."); }
     finally { setLoading(false); }
   }
 

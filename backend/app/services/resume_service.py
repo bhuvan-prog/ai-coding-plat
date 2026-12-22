@@ -1,4 +1,5 @@
-from uuid import uuid4
+from openai import OpenAIError
+from app.ai.practice import resume as checklist
 import os
 import json
 
@@ -7,7 +8,7 @@ from app.ai.ai_client import client
 from app.resume.parser import ResumeParser
 from app.resume.prompts import resume_analysis_prompt
 from app.resume.job_match_prompt import job_match_prompt
-from app.resume.report_generator import ResumeReportGenerator
+
 
 from app.models.resume_analysis import ResumeAnalysis
 from app.repositories.resume_repository import ResumeRepository
@@ -71,7 +72,10 @@ class ResumeService:
             resume_text
         )
 
-        result = ResumeService._ask_ai(prompt)
+        try:
+            result = ResumeService._ask_ai(prompt)
+        except OpenAIError:
+            result = checklist(resume_text)
 
         from werkzeug.exceptions import BadGateway
         if not isinstance(result.get("ats_score"), (int, float)):
@@ -81,54 +85,6 @@ class ResumeService:
                 result[key] = []
             result[key] = [str(item) for item in result[key]]
         result["summary"] = str(result.get("summary", ""))
-        # --------------------------
-        # Create Reports Folder
-        # --------------------------
-
-        BASE_DIR = os.path.abspath(
-            os.path.dirname(__file__)
-        )
-
-        report_folder = os.path.abspath(
-            os.path.join(
-                BASE_DIR,
-                "..",
-                "reports"
-            )
-        )
-
-        os.makedirs(
-            report_folder,
-            exist_ok=True
-        )
-
-        filename = os.path.splitext(
-            os.path.basename(file_path)
-        )[0]
-
-        report_path = os.path.join(
-            report_folder,
-            f"{uuid4().hex}.pdf"
-        )
-
-        # --------------------------
-        # Generate PDF Report
-        # --------------------------
-
-        ResumeReportGenerator.generate(
-            result,
-            report_path
-        )
-
-        if not os.path.exists(report_path):
-
-            raise FileNotFoundError(
-                f"PDF Report was not created: {report_path}"
-            )
-
-        # --------------------------
-        # Save to Database
-        # --------------------------
 
         resume = ResumeAnalysis(
 
@@ -159,7 +115,7 @@ class ResumeService:
 
             raw_analysis=result,
 
-            report_path=report_path
+            report_path=None
 
         )
 
@@ -187,7 +143,10 @@ class ResumeService:
             job_description
         )
 
-        result = ResumeService._ask_ai(prompt)
+        try:
+            result = ResumeService._ask_ai(prompt)
+        except OpenAIError:
+            result = checklist(resume_text, job_description)
 
         return {
 

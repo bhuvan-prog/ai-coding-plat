@@ -1,0 +1,12 @@
+{
+  "regions": ["bom1"],
+  "installCommand": "npm ci --prefix frontend",
+  "buildCommand": "npm run build --prefix frontend",
+  "outputDirectory": "frontend/dist",
+  "functions": {"api/index.py": {"includeFiles":"backend/app/**","maxDuration": 180}},
+  "rewrites": [
+    {"source":"/api/(.*)","destination":"/api/index"},
+    {"source":"/health","destination":"/api/index"},
+    {"source":"/(.*)","destination":"/index.html"}
+  ]
+}

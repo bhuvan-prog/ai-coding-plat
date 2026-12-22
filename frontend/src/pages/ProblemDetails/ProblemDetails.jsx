@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Editor from "@monaco-editor/react";
 import toast from "react-hot-toast";
-import { Play, Send, Terminal, CheckCircle2, XCircle, ChevronLeft, Clock, Tag } from "lucide-react";
+import { Play, Send, Terminal, CheckCircle2, XCircle, ChevronLeft, Tag } from "lucide-react";
 import { getProblem } from "../../services/problemService";
 import { executeCode } from "../../services/executionService";
 import { submitCode } from "../../services/submissionService";
